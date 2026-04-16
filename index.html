@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Widget</title>
+  <style>
+    body { margin: 0; padding: 0; background: transparent; }
+
+    .wx { background: #151515; color: #fff; font-family: 'Red Hat Text', 'Segoe UI', sans-serif; border-radius: 4px; padding: 16px; width: 100%; box-sizing: border-box; border-top: 4px solid #EE0000; }
+    .wx-loc { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #888; margin-bottom: 2px; }
+    .wx-city { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .wx-main { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .wx-temp { font-size: 52px; font-weight: 900; line-height: 1; color: #fff; }
+    .wx-icon { font-size: 44px; line-height: 1; }
+    .wx-feel { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .wx-desc { font-size: 13px; color: #ccc; text-transform: capitalize; margin-bottom: 14px; }
+    .wx-divider { border: none; border-top: 1px solid #2a2a2a; margin: 12px 0; }
+    .wx-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .wx-stat { background: #1e1e1e; border-radius: 4px; padding: 8px 10px; }
+    .wx-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 3px; }
+    .wx-stat-val { font-size: 16px; font-weight: 700; color: #fff; }
+    .wx-forecast-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: #666; margin-bottom: 8px; }
+    .wx-day { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #1e1e1e; font-size: 13px; }
+    .wx-day:last-child { border-bottom: none; }
+    .wx-day-name { color: #aaa; width: 36px; }
+    .wx-day-icon { font-size: 15px; }
+    .wx-day-range { color: #fff; font-weight: 600; }
+    .wx-day-lo { color: #666; font-weight: 400; margin-left: 4px; }
+    .wx-alert { background: #EE0000; color: #fff; border-radius: 4px; padding: 7px 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .wx-dot { width: 7px; height: 7px; background: #fff; border-radius: 50%; display: inline-block; animation: blink 1.2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.2} }
+    .wx-updated { font-size: 10px; color: #444; text-align: right; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="wx">
+  <div class="wx-loc">Current conditions</div>
+  <div class="wx-city">Thornton, CO</div>
+
+  <div class="wx-alert">
+    <span class="wx-dot"></span> Wind advisory in effect
+  </div>
+
+  <div class="wx-main">
+    <div class="wx-temp">58°</div>
+    <div class="wx-icon">⛅</div>
+  </div>
+  <div class="wx-feel">Feels like 52° · Partly cloudy</div>
+  <div class="wx-desc">Breezy with afternoon clearing</div>
+
+  <div class="wx-stats">
+    <div class="wx-stat">
+      <div class="wx-stat-label">Humidity</div>
+      <div class="wx-stat-val">34%</div>
+    </div>
+    <div class="wx-stat">
+      <div class="wx-stat-label">Wind</div>
+      <div class="wx-stat-val">22 mph</div>
+    </div>
+    <div class="wx-stat">
+      <div class="wx-stat-label">Visibility</div>
+      <div class="wx-stat-val">10 mi</div>
+    </div>
+    <div class="wx-stat">
+      <div class="wx-stat-label">UV Index</div>
+      <div class="wx-stat-val">5 · Mod</div>
+    </div>
+  </div>
+
+  <hr class="wx-divider">
+
+  <div class="wx-forecast-title">5-day forecast</div>
+
+  <div class="wx-day">
+    <span class="wx-day-name">Thu</span>
+    <span class="wx-day-icon">⛅</span>
+    <span><span class="wx-day-range">61°</span><span class="wx-day-lo">42°</span></span>
+  </div>
+  <div class="wx-day">
+    <span class="wx-day-name">Fri</span>
+    <span class="wx-day-icon">🌧</span>
+    <span><span class="wx-day-range">55°</span><span class="wx-day-lo">38°</span></span>
+  </div>
+  <div class="wx-day">
+    <span class="wx-day-name">Sat</span>
+    <span class="wx-day-icon">🌨</span>
+    <span><span class="wx-day-range">44°</span><span class="wx-day-lo">31°</span></span>
+  </div>
+  <div class="wx-day">
+    <span class="wx-day-name">Sun</span>
+    <span class="wx-day-icon">☀️</span>
+    <span><span class="wx-day-range">63°</span><span class="wx-day-lo">39°</span></span>
+  </div>
+  <div class="wx-day">
+    <span class="wx-day-name">Mon</span>
+    <span class="wx-day-icon">☀️</span>
+    <span><span class="wx-day-range">68°</span><span class="wx-day-lo">44°</span></span>
+  </div>
+
+  <div class="wx-updated" id="wx-time">Updated —</div>
+</div>
+
+<script>
+  const el = document.getElementById('wx-time');
+  function tick() {
+    const now = new Date();
+    el.textContent = 'Updated ' + now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  }
+  tick();
+  setInterval(tick, 60000);
+</script>
+
+</body>
+</html>
